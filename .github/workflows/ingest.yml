@@ -1,7 +1,7 @@
 name: ingest
 on:
   schedule:
-    - cron: "0 6,18 * * *"   # 2x/jour, fenetres de 12h -> couverture 24h, quota menage
+    - cron: "0 */6 * * *"   # 2x/jour, fenetres de 12h -> couverture 24h, quota menage
   workflow_dispatch:
 
 jobs:
