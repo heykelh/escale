@@ -1,0 +1,23 @@
+name: keepalive
+# GitHub desactive les workflows planifies apres 60 jours sans activite sur le depot.
+# Ce job cree un commit chaque semaine pour maintenir le cron "ingest" actif en permanence.
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # tous les lundis a 07h00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .keepalive
+          git add .keepalive
+          git commit -m "keepalive: maintien du cron actif" || echo "rien a committer"
+          git push
